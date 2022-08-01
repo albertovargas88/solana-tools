@@ -11,14 +11,25 @@ export const TokenIcon = (props: { mint: string }) => {
   useEffect(() => {
 
     async function isNFT() {
+      // define the mint publickey address
       const mintPublickey = new PublicKey(props.mint);
+
+      // define the connection
       const connection = new Connection("https://ssc-dao.genesysgo.net");
+
+      // create an entry point to Metaplex SDK
       const metaplex = new Metaplex(connection);
 
       try {
+
+        // get the nft object with the mint publickey address
         const nft = await metaplex.nfts().findByMint(mintPublickey);
+        // get the logo of the nft object
         const logo = nft.metadata.image
 
+        // test if the logo is defined
+        // if it is, it means it is the token is an nft so we set its URI
+        // if it's not, it means it's not an nft
         if (logo != undefined) {
           setIsNFT(true)
           setURI(logo)
@@ -30,6 +41,7 @@ export const TokenIcon = (props: { mint: string }) => {
       }
       catch (error) {
         const err = (error as any)?.message;
+        // the token is not an nft if there is no metadata account associated
         if (err.includes('No Metadata account could be found for the provided mint address')) {
           setIsNFT(false)
         }

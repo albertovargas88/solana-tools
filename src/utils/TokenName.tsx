@@ -13,12 +13,19 @@ export const TokenName = (props: { mint: string }) => {
     async function isNFT() {
       const mintPublickey = new PublicKey(props.mint);
       const connection = new Connection("https://ssc-dao.genesysgo.net");
+      // create an entry point to Metaplex SDK
       const metaplex = new Metaplex(connection);
 
       try {
+        // get the nft object with the mint publickey address
         const nft = await metaplex.nfts().findByMint(mintPublickey);
+
+        // get the name of the nft object
         const name = nft.metadata.name
 
+        // test if the name is defined
+        // if it is, it means it is the token is an nft so we set its name
+        // if it's not, it means it's not an nft
         if (name != undefined) {
           setIsNFT(true)
           setName(name)
@@ -30,6 +37,7 @@ export const TokenName = (props: { mint: string }) => {
       }
       catch (error) {
         const err = (error as any)?.message;
+        // the token is not an nft if there is no metadata account associated
         if (err.includes('No Metadata account could be found for the provided mint address')) {
           setIsNFT(false)
         }

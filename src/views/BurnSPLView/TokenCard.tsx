@@ -30,34 +30,9 @@ export const TokenCard: FC<Props> = ({
   const { publicKey } = useWallet();
 
   return (
-
-    // <div className="card bg-[#15263F] max-w-xs compact h-[27rem] rounded-xl p-6 space-y-4 mx-4">
-    //   <img className="w-full h-64 rounded-md transition hover:bg-cyan-300"
-    //     src="https://q7a2dro63uelkgcjhfg6lu7uado6qbgbapauuzxox5pwzhmm.arweave.net/h_8Ghxd7dCLUYSTlN5dP0AN3oBMEDwU-p_m7r9fbJ2M?ext=png"
-    //     alt="">
-    //   </img>
-    //   <div id="description" className="space-y-4">
-    //     <h2 className="text-white font-semibold text-xl transition hover:text-cyan-300">
-    //       Puppy
-    //     </h2>
-
-    //     {publicKey == null ?
-    //       <button
-    //         className="text-[#969696] font-semibold text-xl w-[6rem] h-[2rem] transition hover:text-cyan-300 bg-[#787878] rounded-xl border" disabled
-    //       >Choose
-    //       </button> :
-
-    //       <button
-    //         className="text-white font-semibold text-xl w-[6rem] h-[2rem] transition hover:text-cyan-300 bg-[#2C3B52] rounded-xl border"
-    //         >Choose
-    //       </button>
-    //     }
-
-    //   </div>
-    // </div>
     <div className={`card bordered max-w-xs compact rounded-md`}>
       <figure className="min-h-16 animation-pulse-color">
-        <TokenIcon mint={mint} />
+        <TokenIcon mint={mint}/>
       </figure>
       <div className="card-body h-20 sm:h-16 mb-4">
         <h2 className="card-title text-sm text-left">

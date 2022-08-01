@@ -26,6 +26,7 @@ export const SelectBurnButton: FC<Props> = ({
 
                 if (publicKey) {
 
+                    // get the associated token address
                     const associatedAddress = await Token.getAssociatedTokenAddress(
                         ASSOCIATED_TOKEN_PROGRAM_ID,
                         TOKEN_PROGRAM_ID,
@@ -33,18 +34,22 @@ export const SelectBurnButton: FC<Props> = ({
                         publicKey,
                     );
 
-                    const getbalance = await connection.getTokenAccountBalance(associatedAddress)
 
-                    const quantity = getbalance.value.amount;
-                    setAccountExist(true)
+                    // get the SOL balance of the ATA
+                    // if this balance != 0 the ATA is not closed, it's closed otherwise 
+                    const balance = await connection.getBalance(associatedAddress)
+                    if (balance != 0) {
+                        setAccountExist(true)
+                    }
+                    else {
+                        setAccountExist(false)
+                    }
                 }
             }
             catch (error) {
+                setAccountExist(false)
                 const err = (error as any)?.message;
-                console.log(err)
-                if (err.includes('could not find account')) {
-                    setAccountExist(false)
-                }
+                console.log('loioi', err)
             }
         }
         BalanceIsNull();

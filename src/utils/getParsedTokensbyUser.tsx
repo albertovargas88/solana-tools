@@ -3,7 +3,6 @@ import { Connection, PublicKey, AccountInfo, ParsedAccountData } from "@solana/w
 type Options = {
     publicAddress: string;
     connection: Connection;
-    type: string;
     limit?: number;
 }
 
@@ -11,7 +10,6 @@ type Options = {
 export const getParsedTokensbyUser = async ({
     publicAddress,
     connection,
-    type,
     limit = 5000,
 }: Options) => {
 
@@ -31,12 +29,7 @@ export const getParsedTokensbyUser = async ({
         .filter((t) => {
             const amount = t.account?.data?.parsed?.info?.tokenAmount?.uiAmount;
             const decimals = t.account?.data?.parsed?.info?.tokenAmount?.decimals;
-            if (type =='spl') {
-                return decimals !== 0 && amount != 0;
-            }
-            else if(type == 'empty') {
-                return amount == 0;
-            }
+            return decimals !== 0 && amount != 0;
         })
         .map((t) => {
             const address = t.account?.data?.parsed?.info?.mint;

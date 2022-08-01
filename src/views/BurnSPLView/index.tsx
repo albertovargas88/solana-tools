@@ -41,7 +41,7 @@ export const BurnSPLView: FC = ({ }) => {
     errorMessage = error.message
   }
 
-  console.log(tokens)
+
 
   return (
     <div className="container mx-auto max-w-6xl p-8 2xl:px-0">
@@ -154,7 +154,7 @@ const TokenList = ({ tokens, error, setRefresh}: TokenListProps) => {
   return (
     <div>
 
-      <BurnButton toBurn={TokenstoBurn} type='spl' connection={connection} publicKey={publicKey} wallet={wallet} setRefresh={setRefresh} />
+      <BurnButton toBurn={TokenstoBurn} connection={connection} publicKey={publicKey} wallet={wallet} setRefresh={setRefresh} />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
         {tokens?.map((token) => (

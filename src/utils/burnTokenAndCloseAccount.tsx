@@ -70,6 +70,7 @@ export async function burnTokenAndCloseAccount(NFTstoBurn: string[], owner: Publ
                         [],
                         balance! * 10 ** decimals
                     );
+                    Tx.add(burnInstruction)
 
                     // create the close account instruction
                     const closeInstruction = await Token.createCloseAccountInstruction(
@@ -81,14 +82,19 @@ export async function burnTokenAndCloseAccount(NFTstoBurn: string[], owner: Publ
                     );
 
                     // add the instructions to the transaction
-                    Tx.add(burnInstruction, closeInstruction)
+                    Tx.add(closeInstruction)
                 }
 
 
+                // incremente the current transaction
                 setCurrentTx(i + 1)
+
+                // send the transaction
                 const signature = await wallet.sendTransaction(Tx, connection);
 
+                // get the confirmation of the transaction
                 const confirmed = await connection.confirmTransaction(signature, 'processed');
+                console.log('success')
 
             }
             setIsburning(false)
@@ -104,6 +110,4 @@ export async function burnTokenAndCloseAccount(NFTstoBurn: string[], owner: Publ
         console.log(err)
         setIsburning(false)
     }
-
-
 }
